@@ -1,33 +1,85 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import TabBarIcon from "@/components/tabIcon";
+import { icons } from "@/constants/icons";
+import { Tabs } from "expo-router";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function _Layout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        tabBarShowLabel: false,
+        tabBarItemStyle: {
+          width: "100%",
+          height: "100%",
+          justifyContent: "center",
+          alignItems: "center",
+        },
+        tabBarStyle: {
+          backgroundColor: "#0E2B39",
+          borderRadius: 50,
+          marginHorizontal: 20,
+          marginBottom: 35,
+          overflow: "hidden",
+          height: 50,
+          position: "absolute",
+          borderWidth: 1,
+          borderColor: "#0E2B39",
+        },
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Home",
+          headerShown: false,
+          tabBarIcon: ({ focused }) => {
+            return (
+              <TabBarIcon title="Home" icon={icons.home} focused={focused} />
+            );
+          },
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="search"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Search",
+          headerShown: false,
+          tabBarIcon: ({ focused }) => {
+            return (
+              <TabBarIcon
+                title="Search"
+                icon={icons.search}
+                focused={focused}
+              />
+            );
+          },
+        }}
+      />
+      <Tabs.Screen
+        name="saved"
+        options={{
+          title: "Saved",
+          headerShown: false,
+          tabBarIcon: ({ focused }) => {
+            return (
+              <TabBarIcon title="Saved" icon={icons.saved} focused={focused} />
+            );
+          },
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: "Profile",
+          headerShown: false,
+          tabBarIcon: ({ focused }) => {
+            return (
+              <TabBarIcon
+                title="Profile"
+                icon={icons.profile}
+                focused={focused}
+              />
+            );
+          },
         }}
       />
     </Tabs>
